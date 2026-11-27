@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNK'S C QUEST | C Programming Challenge</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a30;--panel2:#17233d;--cyan:#55e6ff;--purple:#a78bfa;--green:#48e0a4;--red:#ff647c;--gold:#ffd166;--text:#edf4ff;--muted:#9aabc8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 15% 10%,#1c2b54 0,transparent 30%),radial-gradient(circle at 85% 80%,#25194c 0,transparent 32%),var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff55 1px,transparent 1px);background-size:37px 37px;opacity:.22;animation:stars 35s linear infinite}
+@keyframes stars{to{background-position:370px 370px}}@keyframes float{50%{transform:translateY(-7px)}}@keyframes glow{50%{box-shadow:0 0 28px #55e6ff55}}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.wrap{width:min(1050px,94%);margin:30px auto;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:3px;font-size:clamp(24px,5vw,38px);color:var(--cyan);text-shadow:0 0 18px #55e6ff66}.brand span{color:#fff}.pill{border:1px solid #344563;border-radius:30px;padding:9px 14px;color:var(--muted);font-size:13px;background:#101a2e}
+.panel{background:linear-gradient(145deg,#14213bdf,#0e172bdc);border:1px solid #314365;border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 20px 60px #0006;backdrop-filter:blur(8px);animation:pop .35s ease}
+h1,h2,h3{margin-top:0}h1{font-size:clamp(26px,5vw,42px);margin-bottom:10px}h2{font-size:25px}p{color:var(--muted);line-height:1.6}.cyan{color:var(--cyan)}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}.choice{padding:18px;border:1px solid #354968;border-radius:16px;background:#172541;cursor:pointer;transition:.2s;text-align:left;color:var(--text)}.choice:hover,.choice.active{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 0 20px #55e6ff22}.choice b{display:block;font-size:17px;margin-bottom:8px}.choice small{color:var(--muted);line-height:1.4}
+button{border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;color:#071321;background:linear-gradient(100deg,var(--cyan),#9af4ff);transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.secondary{background:#263653;color:var(--text);border:1px solid #405477}.danger{background:linear-gradient(100deg,#ff647c,#ff9b9b);color:#210710}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{padding:13px;border-radius:14px;background:#0b1427;border:1px solid #293d5c;text-align:center}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.stat strong{font-size:22px}.timer-low{color:var(--red)!important;animation:glow .8s infinite}.hearts{color:#ff647c;letter-spacing:3px;font-size:20px;white-space:nowrap}
+.progress{height:9px;background:#273651;border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .3s}
+.question{font-size:21px;line-height:1.45;margin:16px 0}.code{background:#07101f;border:1px solid #304360;border-radius:13px;padding:16px;overflow:auto;color:#b8f4ff;font:15px/1.65 Consolas,monospace;white-space:pre-wrap;margin:15px 0}
+.answers{display:grid;gap:11px}.answer{width:100%;text-align:left;background:#1a2945;color:var(--text);border:1px solid #354968;padding:14px 16px;font-weight:600}.answer:hover{border-color:var(--cyan)}.answer.correct{background:#123c35;border-color:var(--green)}.answer.wrong{background:#421d2a;border-color:var(--red)}.feedback{margin-top:14px;padding:13px;border-radius:12px;background:#0b1427;color:var(--muted);min-height:48px}.hidden{display:none!important}.center{text-align:center}.big{font-size:54px;font-weight:900;color:var(--cyan)}.warning{color:var(--gold)}.heartline{margin:10px 0;color:#ff8797}.field{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #405477;background:#091429;color:var(--text);font-size:16px;outline:none}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e6ff22}.table-wrap{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #293d5c}th{color:var(--cyan);font-size:13px}td{color:var(--text);font-size:14px}.leader-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.empty-state{padding:24px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#637797;font-size:12px;margin:18px 0}
+@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.question{font-size:18px}.wrap{margin:16px auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand"><span>UNK'S C QUEST</span></div><div class="pill">⚡ C PROGRAMMING • LEVEL UP YOUR LOGIC</div></div>
+
+ <section id="home" class="panel">
+  <h1>Welcome to <span class="cyan">UNK'S C QUEST</span></h1>
+  <p>Test your C programming knowledge with output prediction, concepts and logic challenges. Choose one of the five modules and a difficulty to begin!</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:end">
+   <div style="grid-column:1/-1"><label for="playerName"><strong>PLAYER NAME</strong></label><input class="field" id="playerName" maxlength="24" placeholder="Enter your name to play" autocomplete="name"></div>
+  </div>
+  <h3>CHOOSE YOUR MODULE</h3>
+  <div class="grid" id="moduleChoices">
+   <button class="choice active" data-module="Module 1" onclick="chooseModule('Module 1',this)"><b>📘 MODULE 1</b><small>C fundamentals and data types</small></button>
+   <button class="choice" data-module="Module 2" onclick="chooseModule('Module 2',this)"><b>⚙️ MODULE 2</b><small>Operators, expressions and control flow</small></button>
+   <button class="choice" data-module="Module 3" onclick="chooseModule('Module 3',this)"><b>📊 MODULE 3</b><small>Loops, arrays and strings</small></button>
+   <button class="choice" data-module="Module 4" onclick="chooseModule('Module 4',this)"><b>🧩 MODULE 4</b><small>Functions and recursion</small></button>
+   <button class="choice" data-module="Module 5" onclick="chooseModule('Module 5',this)"><b>💻 MODULE 5</b><small>Pointers, structures and files</small></button>
+  </div>
+  <div class="muted">Selected: <strong class="cyan" id="selectedModule">MODULE 1</strong></div>
+  <div class="grid">
+   <button class="choice active" data-level="Easy" onclick="chooseLevel('Easy',this)"><b>🟢 EASY</b><small>Fundamentals and basic output questions</small></button>
+   <button class="choice" data-level="Medium" onclick="chooseLevel('Medium',this)"><b>🟡 MEDIUM</b><small>Control flow, arrays, functions and logic</small></button>
+   <button class="choice" data-level="Hard" onclick="chooseLevel('Hard',this)"><b>🔴 HARD</b><small>Pointers, recursion and tricky output</small></button>
+  </div>
+  <div class="stats">
+   <div class="stat"><small>QUESTIONS</small><strong>15</strong></div>
+   <div class="stat"><small>RIGHT ANSWER</small><strong class="cyan">+10</strong></div>
+   <div class="stat"><small>WRONG ANSWER</small><strong style="color:var(--red)">−5</strong></div>
+   <div class="stat"><small>HEARTS</small><strong id="homeHearts" class="hearts">♥ ♥ ♥ ♥</strong></div>
+  </div>
+  <p class="heartline" id="heartInfo">♥ One heart is restored every 20 minutes. Maximum 4 hearts.</p>
+  <div class="actions"><button id="startBtn" onclick="startGame()">START CHALLENGE →</button><button class="secondary" onclick="showRules()">GAME RULES</button><button class="secondary" onclick="showScoreboard()">🏆 LEADER CAN VIEW ALL PLAYERS' SCORES</button><button class="secondary" onclick="shareGame()">📲 SHARE GAME</button></div>
+  <div id="rules" class="feedback hidden">Choose one of the five modules and Easy, Medium or Hard. Each challenge has 15 questions. Correct answer: +10 points. Wrong answer: −5 points. Regular players lose one heart for a wrong answer and regenerate one every 20 minutes, up to 4 hearts. The leader has unlimited hearts and never loses a heart. Each regular player has 30 seconds to answer each question; the leader has unlimited answer time. Hearts are saved on this device.</div>
+ </section>
+
+ <section id="scoreboard" class="panel hidden">
+  <div class="leader-head"><div><h2>🏆 UNK'S C QUEST — SCORECARD</h2><p>Player rankings • Highest scores first</p></div><button class="secondary" onclick="goHome()">← BACK</button></div>
+  <div class="stats"><div class="stat"><small>PLAYERS</small><strong id="totalPlayers">0</strong></div><div class="stat"><small>ATTEMPTS</small><strong id="totalAttempts">0</strong></div><div class="stat"><small>TOP SCORE</small><strong class="cyan" id="topScore">0</strong></div><div class="stat"><small>ACCESS</small><strong>LEADER</strong></div></div>
+  <div class="table-wrap"><table><thead><tr><th>RANK</th><th>PLAYER</th><th>SCORE</th><th>MODULE</th><th>LEVEL</th><th>ACCURACY</th><th>DATE</th><th>PLAYER ACTION</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+  <div id="noScores" class="empty-state">No scores yet. Be the first player to complete a challenge!</div>
+  <div class="actions"><button class="secondary" onclick="exportScores()">⬇ EXPORT SCORECARD (CSV)</button><button class="danger" onclick="clearScores()">CLEAR ALL SCORES</button></div>
+  <p class="muted">Scorecards are saved in this browser on this device. To combine scores from different devices, the game needs an online database.</p>
+ </section>
+
+ <section id="game" class="panel hidden">
+  <div class="stats">
+   <div class="stat"><small>QUESTION</small><strong id="qCount">1/15</strong></div>
+   <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+   <div class="stat"><small>HEARTS LEFT</small><strong id="gameHearts" class="hearts">♥ ♥ ♥ ♥</strong></div>
+   <div class="stat"><small>LEVEL</small><strong id="levelLabel">EASY</strong></div>
+   <div class="stat"><small>TIME LEFT</small><strong id="timerDisplay" class="cyan">30s</strong></div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="muted" id="moduleLabel">MODULE 1</div><div class="muted" id="topic">C FUNDAMENTALS</div>
+  <div class="question" id="questionText"></div>
+  <pre id="codeBox" class="code hidden"></pre>
+  <div id="answers" class="answers"></div>
+  <div id="feedback" class="feedback">Choose the correct answer.</div>
+  <div class="actions"><button id="nextBtn" onclick="nextQuestion()" disabled>NEXT QUESTION →</button><button class="secondary" onclick="goHome()">EXIT GAME</button></div>
+ </section>
+
+ <section id="result" class="panel hidden center">
+  <div class="big" id="resultScore">0 / 150</div><p class="muted">TOTAL SCORE (OUT OF 150)</p><h2 id="resultTitle">Challenge Complete!</h2><p id="resultText"></p>
+  <div class="stats"><div class="stat"><small>CORRECT</small><strong id="correctCount">0</strong></div><div class="stat"><small>WRONG</small><strong id="wrongCount">0</strong></div><div class="stat"><small>ACCURACY</small><strong id="accuracy">0%</strong></div><div class="stat"><small>HEARTS</small><strong id="resultHearts" class="hearts"></strong></div></div>
+  <div class="actions" style="justify-content:center"><button onclick="startGame()">PLAY AGAIN</button><button class="secondary" onclick="goHome()">HOME</button></div>
+ </section>
+ <div class="footer">UNK'S C QUEST • Practice makes programming powerful</div>
+</div>
+<script>
+const MAX_HEARTS=4, REGEN_MS=20*60*1000;
+let moduleName='Module 1', level='Easy', playerName='', questions=[], index=0, score=0, correct=0, wrong=0, locked=false, scoreSaved=false;
+const PLAYER_QUESTION_SECONDS=30; let timerInterval=null, timeLeft=PLAYER_QUESTION_SECONDS;
+const $=id=>document.getElementById(id);
+
+async function shareGame(){
+ const isHosted=/^https?:$/.test(location.protocol);
+ const shareUrl=isHosted?location.href:'';
+ const message="Play UNK'S C QUEST — a C programming quiz challenge!"+(shareUrl?' Open the game here: '+shareUrl:' Download the HTML game file and open it in a browser.');
+ try{
+  if(navigator.share){await navigator.share({title:"UNK'S C QUEST",text:message,...(shareUrl?{url:shareUrl}:{})});}
+  else if(navigator.clipboard && navigator.clipboard.writeText){await navigator.clipboard.writeText(message);alert('Game sharing text copied! Paste it into Instagram. For a playable link, host this HTML file online first.');}
+  else{prompt('Copy this text and share it on Instagram:',message);}
+ }catch(err){if(err.name!=='AbortError')alert('Sharing was not available in this browser.');}
+ if(!isHosted) alert('Instagram cannot run an HTML attachment as a game. To share a playable game link, first publish this HTML file on a web host, then use SHARE GAME.');
+}
+function heartStorageKey(){
+ const name=(playerName || ($('playerName') ? $('playerName').value : '') || 'GUEST').trim().toLowerCase();
+ return 'cQuestHeartData_' + name.replace(/[^a-z0-9_-]/g,'_');
+}
+function getHeartData(){
+ const key=heartStorageKey();
+ let data; try{data=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ if(!data||typeof data.hearts!=='number') data={hearts:MAX_HEARTS,last:Date.now()};
+ data.hearts=Math.min(MAX_HEARTS,Math.max(0,Math.floor(data.hearts)));
+ const now=Date.now();
+ if(data.hearts<MAX_HEARTS){
+  const elapsed=Math.max(0,now-(data.last||now));
+  const gained=Math.floor(elapsed/REGEN_MS);
+  if(gained>0){data.hearts=Math.min(MAX_HEARTS,data.hearts+gained);data.last=data.hearts===MAX_HEARTS?now:(data.last+gained*REGEN_MS)}
+ }else{data.hearts=MAX_HEARTS;data.last=now}
+ localStorage.setItem(key,JSON.stringify(data)); return data;
+}
+function saveHearts(data){localStorage.setItem(heartStorageKey(),JSON.stringify(data))}
+function heartsText(n){return '♥ '.repeat(n)+'♡ '.repeat(MAX_HEARTS-n)}
+function isLeader(){
+ const typedName=$('playerName') ? $('playerName').value : '';
+ return (playerName || typedName).trim().toUpperCase()==='UNK_632009';
+}
+function updateHeartUI(){
+ const d=getHeartData(), leader=isLeader();
+ const heartDisplay=leader?'∞ UNLIMITED':heartsText(d.hearts).trim();
+ $('homeHearts').textContent=heartDisplay;
+ if($('gameHearts'))$('gameHearts').textContent=heartDisplay;
+ if($('resultHearts'))$('resultHearts').textContent=heartDisplay;
+ const left=d.hearts?Math.max(0,REGEN_MS-(Date.now()-d.last)):REGEN_MS;
+ const mins=Math.ceil(left/60000);
+ $('heartInfo').textContent=leader?'👑 LEADER MODE: UNLIMITED HEARTS AND UNLIMITED ANSWER TIME. No hearts are deducted for incorrect answers.':(d.hearts===MAX_HEARTS?'♥ Hearts full! One heart regenerates every 20 minutes when below maximum.':`♥ ${d.hearts} heart(s) available. Next heart in about ${mins} minute(s).`);
+ $('startBtn').disabled=!leader && d.hearts===0;
+ $('startBtn').textContent=(!leader && d.hearts===0)?'WAIT FOR A HEART':'START CHALLENGE →';
+ return d;
+}
+function chooseLevel(l,el){level=l;document.querySelectorAll('[data-level]').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function chooseModule(m,el){moduleName=m;document.querySelectorAll('[data-module]').forEach(x=>x.classList.remove('active'));el.classList.add('active');$('selectedModule').textContent=m.toUpperCase()}
+function showRules(){$('rules').classList.toggle('hidden')}
+function goHome(){ stopQuestionTimer(); $('game').classList.add('hidden');$('result').classList.add('hidden');$('scoreboard').classList.add('hidden');$('home').classList.remove('hidden');updateHeartUI() }
+function getScores(){try{return JSON.parse(localStorage.getItem('unkCQuestScores')||'[]')}catch(e){return []}}
+function saveScore(){if(scoreSaved)return;scoreSaved=true;const list=getScores();list.push({name:playerName,score,module:moduleName,level,correct,wrong,accuracy:Math.round(correct/Math.max(1,correct+wrong)*100),date:new Date().toLocaleString()});localStorage.setItem('unkCQuestScores',JSON.stringify(list));}
+function showScoreboard(){
+ const typed=($('playerName').value||playerName).trim().toUpperCase();
+ if(typed!=='UNK_632009'){alert("🔒 SCOREBOARD LOCKED. Only the leader can view all players' scores.");return;}
+ playerName='UNK_632009'; $('home').classList.add('hidden');$('game').classList.add('hidden');$('result').classList.add('hidden');$('scoreboard').classList.remove('hidden');renderScoreboard();}
+function renderScoreboard(){const list=getScores().sort((a,b)=>b.score-a.score||b.correct-a.correct);$('totalPlayers').textContent=new Set(list.map(x=>x.name.toLowerCase())).size;$('totalAttempts').textContent=list.length;$('topScore').textContent=list.length?list[0].score+' / 150': '0 / 150';$('noScores').classList.toggle('hidden',list.length>0);$('scoreRows').innerHTML=list.map((x,i)=>`<tr><td>${i+1}</td><td><strong>${escapeHTML(x.name)}</strong></td><td><strong>${x.score} / 150</strong></td><td>${escapeHTML(x.module)}</td><td>${escapeHTML(x.level)}</td><td>${x.accuracy}%</td><td>${escapeHTML(x.date)}</td><td><button class="danger small-delete" onclick="deletePlayerScores('${encodeURIComponent(x.name)}')">DELETE PLAYER</button></td></tr>`).join('');}
+function escapeHTML(v){return String(v).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+function exportScores(){const list=getScores();if(!list.length){alert('No scores available to export yet.');return;}const rows=[['Player','Score','Module','Level','Correct','Wrong','Accuracy','Date'],...list.map(x=>[x.name,x.score,x.module,x.level,x.correct,x.wrong,x.accuracy+'%',x.date])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='UNKS_C_QUEST_SCORECARD.csv';a.click();URL.revokeObjectURL(a.href);}
+function deletePlayerScores(encodedName){const name=decodeURIComponent(encodedName);if(!isLeader()){alert('Only the leader can delete player scores.');return;}if(!confirm(`Delete ALL scorecard entries for player ${name}? This cannot be undone.`))return;const updated=getScores().filter(x=>x.name.toLowerCase()!==name.toLowerCase());localStorage.setItem('unkCQuestScores',JSON.stringify(updated));renderScoreboard();alert(`All scorecard entries for ${name} have been deleted.`);}
+function clearScores(){if(!isLeader()){alert('Only the leader can clear scores.');return;}if(confirm('Are you sure you want to delete every saved player score on this device?')){localStorage.removeItem('unkCQuestScores');renderScoreboard();}}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makeQuestions(){
+ const easy=[
+ ['What is the correct header for standard input/output?','<pre>#include <stdio.h></pre>',['#include <stdio.h>','#include <conio.h>','#include <math.h>','int stdio;'],0,'C BASICS'],
+ ['Which symbol ends most C statements?','',[';','.',':',','],0,'C BASICS'],
+ ['Which function is the starting point of a C program?','',['start()','main()','begin()','run()'],1,'C BASICS'],
+ ['Which format specifier is used for an integer?','',['%f','%c','%d','%s'],2,'INPUT / OUTPUT'],
+ ['What is the output?','<pre>printf("%d", 5 + 3);</pre>',['53','8','5 + 3','Error'],1,'OUTPUT TRACING'],
+ ['Which data type stores a single character?','',['int','float','char','double'],2,'DATA TYPES'],
+ ['Which operator is used for assignment?','',['==','=','!=','<='],1,'OPERATORS'],
+ ['What is the value of x?','<pre>int x = 10;\nx++;</pre>',['9','10','11','12'],2,'OPERATORS'],
+ ['Which loop checks its condition before executing the body?','',['do-while','while','Both always','None'],1,'LOOPS'],
+ ['How many times does this loop run?','<pre>for(int i=0; i<3; i++)\n    printf("*");</pre>',['2','3','4','Infinite'],1,'LOOPS'],
+ ['Array indexing in C starts at:','',['0','1','-1','Depends on compiler'],0,'ARRAYS'],
+ ['Which operator gives the remainder?','',['/','*','%','//'],2,'OPERATORS'],
+ ['Which is a valid single-line comment?','',['<!-- comment -->','// comment','** comment **','# comment'],1,'C BASICS'],
+ ['What is the output?','<pre>int a=4;\nprintf("%d", a*2);</pre>',['4','6','8','2'],2,'OUTPUT TRACING'],
+ ['Which keyword returns a value from a function?','',['break','return','continue','case'],1,'FUNCTIONS']
+ ];
+ const medium=[
+ ['What is the output?','<pre>int x=5;\nprintf("%d", x++);\nprintf("%d", x);</pre>',['55','56','66','65'],1,'OUTPUT TRACING'],
+ ['What is the output?','<pre>int a=7, b=2;\nprintf("%d", a/b);</pre>',['3.5','3','4','2'],1,'OPERATORS'],
+ ['Which statement skips the remaining loop body and moves to the next iteration?','',['break','return','continue','exit'],2,'CONTROL FLOW'],
+ ['What is printed?','<pre>int i;\nfor(i=1;i<=3;i++) printf("%d",i);</pre>',['123','012','1234','321'],0,'LOOPS'],
+ ['What is the output?','<pre>int a[]={2,4,6,8};\nprintf("%d", a[2]);</pre>',['2','4','6','8'],2,'ARRAYS'],
+ ['What is the value of 10 % 4?','',['1','2','2.5','0'],1,'OPERATORS'],
+ ['Which declaration creates a pointer to int?','',['int p;','int *p;','pointer int p;','*int p;'],1,'POINTERS'],
+ ['What does strlen("CODE") return?','',['3','4','5','Depends on memory'],1,'STRINGS'],
+ ['What is the output?','<pre>int x=3;\nif(x>2) printf("YES");\nelse printf("NO");</pre>',['NO','YES','YESNO','Error'],1,'CONTROL FLOW'],
+ ['What is the output?','<pre>int s=0;\nfor(int i=1;i<=4;i++) s+=i;\nprintf("%d",s);</pre>',['4','6','10','15'],2,'LOOPS'],
+ ['A function calling itself is called:','',['Iteration','Recursion','Declaration','Casting'],1,'FUNCTIONS'],
+ ['Which operator accesses a structure member through a structure variable?','',['->','.','&','*'],1,'STRUCTURES'],
+ ['What is the output?','<pre>int a=5;\nprintf("%d", a==5);</pre>',['5','0','1','true'],2,'OPERATORS'],
+ ['Which mode opens a file for appending?','',['"r"','"w"','"a"','"x"'],2,'FILES'],
+ ['What is the output?','<pre>int x=2;\nprintf("%d", ++x);</pre>',['2','3','1','Undefined'],1,'OUTPUT TRACING']
+ ];
+ const hard=[
+ ['What is the output?','<pre>int a=4;\nint *p=&a;\n*p=9;\nprintf("%d",a);</pre>',['4','9','Address of a','Error'],1,'POINTERS'],
+ ['What is the output?','<pre>int x=5;\nprintf("%d", x++ + 2);</pre>',['7','8','10','Undefined'],0,'OUTPUT TRACING'],
+ ['What is the output?','<pre>int a[]={10,20,30};\nint *p=a;\nprintf("%d", *(p+2));</pre>',['10','20','30','Address'],2,'POINTERS'],
+ ['What is the base condition in recursion used for?','',['To call the function again','To stop recursive calls','To declare variables','To allocate memory'],1,'RECURSION'],
+ ['What is the output?','<pre>int f(int n){\n if(n==0) return 1;\n return n*f(n-1);\n}\nprintf("%d",f(4));</pre>',['10','16','24','4'],2,'RECURSION'],
+ ['Which is true about a C string?','',['It has no ending marker','It ends with \\\\0','It always has 10 chars','It is an integer array'],1,'STRINGS'],
+ ['What does this expression mean?','<pre>*(p + 1)</pre>',['Value one byte after p always','Value at the next element of p type','Address of p','Size of p'],1,'POINTERS'],
+ ['What is the output?','<pre>int x=1;\nwhile(x<8) x*=2;\nprintf("%d",x);</pre>',['4','6','8','16'],2,'LOOPS'],
+ ['Which function dynamically allocates memory?','',['printf()','malloc()','strlen()','fopen()'],1,'DYNAMIC MEMORY'],
+ ['What should be used to release memory allocated by malloc?','',['delete','remove()','free()','clear()'],2,'DYNAMIC MEMORY'],
+ ['What is the output?','<pre>int a=3;\nint *p=&a;\nprintf("%d", *p+2);</pre>',['3','5','Address','2'],1,'POINTERS'],
+ ['Which file function closes an opened file?','',['fclose()','closefile()','end()','fclosefile()'],0,'FILES'],
+ ['What is the output?','<pre>int x=0;\nif(x) printf("A");\nelse printf("B");</pre>',['A','B','AB','No output'],1,'CONTROL FLOW'],
+ ['What does sizeof(char) evaluate to in C?','',['0','1','2','Compiler-dependent, never fixed'],1,'MEMORY'],
+ ['Which declaration is a pointer to a function returning int?','',['int *f();','int (*f)();','int f*();','(*int) f();'],1,'FUNCTION POINTERS']
+ ];
+ const source=level==='Easy'?easy:level==='Medium'?medium:hard;
+ return shuffle(source).map(q=>({topic:q[4],text:q[0],code:q[1],opts:q[2],answer:q[3]}));
+}
+function startGame(){
+ playerName=$('playerName').value.trim();if(!playerName){alert('Please enter your player name before starting the challenge.');$('playerName').focus();return;}
+ const d=updateHeartUI();
+ if(!isLeader() && d.hearts<=0){emptyHeartAlert();return}
+ questions=makeQuestions();index=0;score=0;correct=0;wrong=0;scoreSaved=false;
+ $('home').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
+ $('levelLabel').textContent=level.toUpperCase();$('moduleLabel').textContent=moduleName.toUpperCase();renderQuestion();
+}
+function emptyHeartAlert(){alert('💔 EMPTY HEARTS! You cannot continue playing now. Please wait until one heart regenerates. One heart returns every 20 minutes.')}
+function stopQuestionTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+function updateTimerDisplay(){const el=$('timerDisplay');if(!el)return;el.textContent=isLeader()?'∞':timeLeft+'s';el.classList.toggle('timer-low',!isLeader()&&timeLeft<=10);}
+function startQuestionTimer(){
+ stopQuestionTimer();
+ if(isLeader()){timeLeft=PLAYER_QUESTION_SECONDS;updateTimerDisplay();return;}
+ timeLeft=PLAYER_QUESTION_SECONDS;updateTimerDisplay();
+ timerInterval=setInterval(()=>{if(locked){stopQuestionTimer();return;}timeLeft--;updateTimerDisplay();if(timeLeft<=0){stopQuestionTimer();timeoutQuestion();}},1000);
+}
+function timeoutQuestion(){
+ if(locked)return;locked=true;wrong++;score-=5;
+ [...$('answers').children].forEach((b,i)=>{b.disabled=true;if(i===questions[index].answer)b.classList.add('correct')});
+ let heartsMessage='';
+ if(!isLeader()){let d=getHeartData();d.hearts=Math.max(0,d.hearts-1);if(d.hearts===MAX_HEARTS-1)d.last=Date.now();saveHearts(d);heartsMessage=' −1 heart.';}
+ $('feedback').textContent='⏰ Time is up! −5 marks.'+heartsMessage+' Correct answer: '+questions[index].opts[questions[index].answer];
+ $('feedback').style.color='var(--red)';$('score').textContent=score;updateHeartUI();$('nextBtn').disabled=false;
+ if(!isLeader()&&getHeartData().hearts===0){$('nextBtn').textContent='FINISH GAME';alert('💔 EMPTY HEARTS! Your time ran out and your last heart was used. The challenge has ended.');finishGame(true);}
+}
+function renderQuestion(){
+ locked=false;const q=questions[index];
+ $('qCount').textContent=(index+1)+'/15';$('score').textContent=score;$('topic').textContent=q.topic;
+ $('questionText').textContent=q.text;
+ $('codeBox').innerHTML=q.code||'';$('codeBox').classList.toggle('hidden',!q.code);
+ $('progressBar').style.width=(index/15*100)+'%';$('feedback').textContent='Choose the correct answer.';
+ $('nextBtn').disabled=true;$('nextBtn').textContent=index===14?'SEE RESULTS →':'NEXT QUESTION →';
+ $('answers').innerHTML='';
+ q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+opt;b.onclick=()=>answer(i,b);$('answers').appendChild(b)});
+ updateHeartUI();startQuestionTimer();
+}
+function answer(choice,button){
+ if(locked)return;locked=true;stopQuestionTimer();
+ const q=questions[index],buttons=[...$('answers').children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct')});
+ if(choice===q.answer){score+=10;correct++;$('feedback').textContent='✓ Correct! +10 marks. Excellent work!';$('feedback').style.color='var(--green)'}
+ else{
+  score-=5;wrong++;button.classList.add('wrong');
+  if(!isLeader()){
+   let d=getHeartData();d.hearts=Math.max(0,d.hearts-1);if(d.hearts===MAX_HEARTS-1)d.last=Date.now();saveHearts(d);
+   $('feedback').textContent='✕ Incorrect! −5 marks and −1 heart. Correct answer: '+q.opts[q.answer];
+  }else{
+   $('feedback').textContent='✕ Incorrect! −5 marks. 👑 The leader keeps unlimited hearts. Correct answer: '+q.opts[q.answer];
+  }
+  $('feedback').style.color='var(--red)';
+ }
+ $('score').textContent=score;updateHeartUI();$('nextBtn').disabled=false;
+ if(!isLeader() && getHeartData().hearts===0){$('nextBtn').textContent='FINISH GAME';emptyHeartAlert();finishGame(true);}
+}
+function nextQuestion(){
+ if(!locked)return;
+ if(!isLeader() && getHeartData().hearts===0){emptyHeartAlert();finishGame(true);return}
+ if(index===14){finishGame(false);return}
+ index++;renderQuestion();
+}
+function finishGame(outOfHearts){
+ stopQuestionTimer();$('game').classList.add('hidden');$('result').classList.remove('hidden');
+ saveScore();$('resultScore').textContent=score+' / 150';$('resultTitle').textContent=outOfHearts?'💔 Out of Hearts!':'🏆 Challenge Complete!';
+ $('resultText').textContent=`Player: ${playerName}. `+(outOfHearts?'Your hearts are empty, so the challenge has ended. Come back when a heart regenerates.':`You completed all 15 ${level.toLowerCase()} questions in ${moduleName}. Keep practising to improve your score!`);
+ $('correctCount').textContent=correct;$('wrongCount').textContent=wrong;
+ $('accuracy').textContent=Math.round(correct/Math.max(1,correct+wrong)*100)+'%';updateHeartUI();
+}
+$('playerName').addEventListener('input',updateHeartUI);
+updateHeartUI();
+setInterval(updateHeartUI,15000);
+</script>
+</body>
+</html>
